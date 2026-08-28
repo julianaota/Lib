@@ -1,0 +1,9 @@
+{
+  "name": "kung-fu-chow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kung Fu Chow \u2014 the legendary food directory for JEM, Westgate and Jurong Point",
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000"
+  }
+}

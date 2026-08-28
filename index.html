@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kung Fu Chow — The Legendary Food Directory</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@700&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root{
+  --orange:#f4831f;
+  --orange-dark:#c9601b;
+  --orange-light:#fff1e0;
+  --red:#c62828;
+  --ink:#2b1c12;
+  --white:#ffffff;
+  --cream:#fffaf3;
+  --border:#f0c896;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  position:relative;
+  overflow-x:hidden;
+}
+.kanji-bg{
+  position:fixed;
+  font-family:'Noto Serif SC',serif;
+  color:var(--orange);
+  opacity:0.06;
+  font-weight:700;
+  z-index:0;
+  pointer-events:none;
+  user-select:none;
+}
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 20px 60px;}
+
+header{
+  text-align:center;
+  padding:36px 20px 20px;
+}
+.yy{width:86px;height:86px;margin:0 auto 10px;animation:spin 14s linear infinite;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+h1{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:56px;
+  margin:0;
+  color:var(--red);
+  text-shadow:2px 2px 0 var(--orange-light);
+}
+.tagline{
+  font-size:15px;
+  color:var(--orange-dark);
+  font-weight:700;
+  letter-spacing:1px;
+  margin-top:6px;
+}
+.stamp{
+  display:inline-block;
+  margin-top:12px;
+  border:3px solid var(--red);
+  color:var(--red);
+  font-family:'Noto Serif SC',serif;
+  font-weight:700;
+  font-size:13px;
+  padding:4px 10px;
+  border-radius:6px;
+  transform:rotate(-4deg);
+  opacity:0.85;
+}
+
+.mascots{
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  flex-wrap:wrap;
+  margin:26px 0 10px;
+}
+.mascot{
+  text-align:center;
+  width:104px;
+}
+.mascot svg{width:76px;height:76px;filter:drop-shadow(0 3px 0 rgba(0,0,0,0.08));}
+.mascot .name{font-weight:800;font-size:13px;margin-top:6px;color:var(--red);}
+.mascot .role{font-size:11px;color:var(--orange-dark);font-weight:600;}
+
+.panel{
+  background:var(--white);
+  border:2px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  margin:22px 0;
+  box-shadow:0 6px 0 var(--orange-light);
+}
+.search-row{display:flex;gap:10px;margin-bottom:14px;}
+#search{
+  flex:1;
+  padding:12px 16px;
+  border-radius:999px;
+  border:2px solid var(--border);
+  font-size:15px;
+  font-family:'Nunito',sans-serif;
+  outline:none;
+}
+#search:focus{border-color:var(--orange);}
+
+.filter-group{margin-bottom:12px;}
+.filter-label{font-size:12px;font-weight:800;color:var(--orange-dark);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.pills{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{
+  border:2px solid var(--border);
+  background:var(--orange-light);
+  color:var(--orange-dark);
+  padding:6px 14px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  user-select:none;
+}
+.pill.active{background:var(--orange);color:#fff;border-color:var(--orange-dark);}
+
+.count-row{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font-size:13px;color:var(--orange-dark);font-weight:700;}
+.clear-link{cursor:pointer;text-decoration:underline;color:var(--red);}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:16px;
+}
+.card{
+  background:var(--white);
+  border:2px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  position:relative;
+  transition:transform .15s ease;
+}
+.card:hover{transform:translateY(-3px);border-color:var(--orange);}
+.card .mall-tag{
+  position:absolute;top:14px;right:14px;
+  font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;
+  background:var(--ink);color:#fff;letter-spacing:.5px;
+}
+.mall-JEM{background:#c62828;}
+.mall-WG{background:#1f7a4d;}
+.mall-JP{background:#1f5ba0;}
+.card h3{margin:0 26px 4px 0;font-size:17px;color:var(--ink);}
+.card .unit{font-size:12px;color:#8a7460;margin-bottom:8px;}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.tag{font-size:11px;font-weight:700;background:var(--orange-light);color:var(--orange-dark);padding:3px 8px;border-radius:999px;}
+.rating{font-size:13px;font-weight:800;color:var(--red);margin-bottom:10px;}
+.rating .stars{color:#f4a900;letter-spacing:1px;}
+.rating .none{color:#a89482;font-weight:700;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;}
+.btn{
+  flex:1;
+  min-width:70px;
+  text-align:center;
+  padding:8px 6px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+  text-decoration:none;
+  border:2px solid transparent;
+  cursor:pointer;
+}
+.btn-call{background:var(--ink);color:#fff;}
+.btn-wa{background:#25D366;color:#fff;}
+.btn-map{background:var(--orange);color:#fff;}
+.btn-disabled{background:#f0ece5;color:#b9ac9c;cursor:not-allowed;}
+
+.empty{text-align:center;padding:50px 20px;color:var(--orange-dark);font-weight:700;}
+
+footer{text-align:center;margin-top:40px;font-size:12px;color:#a08a70;line-height:1.7;}
+
+.wheel-panel{
+  background:var(--white);border:3px solid var(--orange);border-radius:20px;
+  max-width:480px;width:100%;padding:24px;margin:24px auto;text-align:center;
+  box-shadow:0 6px 0 var(--orange-light);
+}
+.wheel-panel h2{font-family:'Ma Shan Zheng',cursive;color:var(--red);font-size:32px;margin:0 0 4px;}
+.wheel-panel .sub{font-size:12px;color:var(--orange-dark);font-weight:700;margin-bottom:14px;}
+#wheelCanvas{max-width:100%;}
+.pointer{width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:24px solid var(--red);margin:0 auto -8px;position:relative;z-index:2;}
+.spin-btn{
+  margin-top:14px;background:var(--red);color:#fff;border:none;border-radius:999px;
+  padding:12px 30px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 0 #8e1c1c;
+}
+.spin-btn:disabled{opacity:0.5;cursor:not-allowed;}
+.reroll-btn{
+  margin-top:8px;background:none;border:2px solid var(--border);color:var(--orange-dark);
+  border-radius:999px;padding:6px 16px;font-weight:700;font-size:12px;cursor:pointer;
+}
+.wheel-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:10px 0 4px;}
+.legend-chip{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink);}
+.legend-dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.winner-card{
+  margin-top:16px;background:#fff;border:2px solid var(--orange);border-radius:14px;padding:16px;display:none;
+}
+.winner-card.show{display:block;}
+.winner-card .win-title{font-size:11px;font-weight:800;color:var(--orange-dark);text-transform:uppercase;letter-spacing:1px;}
+.winner-card h3{margin:6px 0;font-size:20px;color:var(--red);}
+</style>
+</head>
+<body>
+
+<div class="kanji-bg" style="top:60px;left:2%;font-size:130px;transform:rotate(-8deg);">功夫</div>
+<div class="kanji-bg" style="top:520px;right:1%;font-size:150px;transform:rotate(6deg);">美食</div>
+<div class="kanji-bg" style="top:1200px;left:4%;font-size:120px;transform:rotate(4deg);">熊猫</div>
+<div class="kanji-bg" style="top:1900px;right:3%;font-size:140px;transform:rotate(-5deg);">面馆</div>
+<div class="kanji-bg" style="top:2600px;left:6%;font-size:110px;transform:rotate(7deg);">茶</div>
+<div class="kanji-bg" style="top:3300px;right:5%;font-size:130px;transform:rotate(-3deg);">龍</div>
+
+<div class="wrap">
+
+<header>
+  <svg class="yy" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="47" fill="none" stroke="#c62828" stroke-width="3"/>
+    <path d="M50,3 A47,47 0 0,1 50,97 A23.5,23.5 0 0,1 50,50 A23.5,23.5 0 0,0 50,3 Z" fill="#f4831f"/>
+    <path d="M50,3 A47,47 0 0,0 50,97 A23.5,23.5 0 0,0 50,50 A23.5,23.5 0 0,1 50,3 Z" fill="#fffaf3"/>
+    <circle cx="50" cy="26.5" r="7" fill="#fffaf3"/>
+    <circle cx="50" cy="73.5" r="7" fill="#f4831f"/>
+    <text x="50" y="30.5" font-size="9" text-anchor="middle" fill="#c62828">🥟</text>
+    <text x="50" y="77.5" font-size="9" text-anchor="middle" fill="#fffaf3">🌶</text>
+  </svg>
+  <h1>Kung Fu Chow</h1>
+  <div class="tagline">THE LEGENDARY FOOD DIRECTORY OF JEM · WESTGATE · JURONG POINT</div>
+  <div class="stamp">阖家欢乐 · GOOD EATS</div>
+</header>
+
+<div class="mascots">
+  <div class="mascot">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="30" cy="24" r="14" fill="#222"/><circle cx="70" cy="24" r="14" fill="#222"/><ellipse cx="50" cy="55" rx="38" ry="34" fill="#fff" stroke="#222" stroke-width="3"/><ellipse cx="30" cy="50" rx="11" ry="14" fill="#222"/><ellipse cx="70" cy="50" rx="11" ry="14" fill="#222"/><circle cx="30" cy="48" r="3.5" fill="#fff"/><circle cx="70" cy="48" r="3.5" fill="#fff"/><ellipse cx="50" cy="66" rx="9" ry="7" fill="#222"/></svg>
+    <div class="name">Master Bao</div><div class="role">Panda Foodie Guide</div>
+  </div>
+  <div class="mascot">
+    <svg viewBox="0 0 100 100"><ellipse cx="50" cy="55" rx="40" ry="36" fill="#f4831f"/><ellipse cx="26" cy="26" rx="12" ry="12" fill="#f4831f"/><ellipse cx="74" cy="26" rx="12" ry="12" fill="#f4831f"/><path d="M20,45 L35,50 M25,60 L38,58 M20,72 L34,68" stroke="#222" stroke-width="4" fill="none"/><path d="M80,45 L65,50 M75,60 L62,58 M80,72 L66,68" stroke="#222" stroke-width="4" fill="none"/><ellipse cx="50" cy="60" rx="16" ry="13" fill="#fff8ef"/><circle cx="38" cy="48" r="4" fill="#222"/><circle cx="62" cy="48" r="4" fill="#222"/><path d="M44,68 Q50,74 56,68" stroke="#222" stroke-width="3" fill="none"/></svg>
+    <div class="name">Shifu Hu</div><div class="role">Tiger Style Critic</div>
+  </div>
+  <div class="mascot">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="58" r="34" fill="#a5673f"/><circle cx="28" cy="30" r="12" fill="#a5673f"/><circle cx="72" cy="30" r="12" fill="#a5673f"/><circle cx="28" cy="30" r="6" fill="#e8c9a3"/><circle cx="72" cy="30" r="6" fill="#e8c9a3"/><ellipse cx="50" cy="62" rx="19" ry="15" fill="#e8c9a3"/><circle cx="41" cy="52" r="4" fill="#222"/><circle cx="59" cy="52" r="4" fill="#222"/><ellipse cx="50" cy="66" rx="6" ry="4" fill="#7a4d2c"/></svg>
+    <div class="name">Momo</div><div class="role">Monkey Scout</div>
+  </div>
+  <div class="mascot">
+    <svg viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="36" ry="32" fill="#c9601b"/><circle cx="26" cy="28" r="13" fill="#c9601b"/><circle cx="74" cy="28" r="13" fill="#c9601b"/><circle cx="26" cy="28" r="6" fill="#fff1e0"/><circle cx="74" cy="28" r="6" fill="#fff1e0"/><path d="M28,44 Q50,36 72,44 L68,60 Q50,68 32,60 Z" fill="#fff1e0"/><circle cx="40" cy="48" r="3.5" fill="#222"/><circle cx="60" cy="48" r="3.5" fill="#222"/><ellipse cx="50" cy="58" rx="5" ry="3.5" fill="#222"/></svg>
+    <div class="name">Old Sifu Shu</div><div class="role">Red Panda Elder</div>
+  </div>
+</div>
+
+<div class="wheel-panel">
+  <h2>Wheel of Fortune Feast</h2>
+  <div class="sub" id="wheelSub">Spin to let fate pick your next meal — updates as you filter below!</div>
+  <div class="pointer"></div>
+  <canvas id="wheelCanvas" width="320" height="320"></canvas>
+  <div class="wheel-legend" id="wheelLegend"></div>
+  <div>
+    <button class="spin-btn" id="spinBtn" onclick="spinWheel()">🥢 TAP TO SPIN</button><br>
+    <button class="reroll-btn" onclick="rerollWheel()">🔀 Show different 12</button>
+  </div>
+  <div class="winner-card" id="winnerCard">
+    <div class="win-title">The Wheel Has Spoken</div>
+    <h3 id="winnerName"></h3>
+    <div id="winnerMeta" style="font-size:13px;color:#8a7460;margin-bottom:10px;"></div>
+    <div class="btn-row">
+      <a class="btn btn-map" id="winnerMapBtn" href="#" target="_blank">📍 Take me there</a>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="search-row">
+    <input id="search" type="text" placeholder="Search for a stall, cuisine, or dish...">
+  </div>
+
+  <div class="filter-group">
+    <div class="filter-label">Mall</div>
+    <div class="pills" id="mallPills"></div>
+  </div>
+  <div class="filter-group">
+    <div class="filter-label">Cuisine</div>
+    <div class="pills" id="cuisinePills"></div>
+  </div>
+  <div class="filter-group">
+    <div class="filter-label">Price</div>
+    <div class="pills" id="pricePills"></div>
+  </div>
+</div>
+
+<div class="count-row">
+  <span id="countText">Loading legendary eats...</span>
+  <span class="clear-link" onclick="clearFilters()">Clear all filters</span>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="empty" id="emptyMsg" style="display:none;">No stalls match your kung fu cravings. Try clearing a filter!</div>
+
+<footer>
+  Compiled from the official JEM, Westgate (CapitaLand) and Jurong Point (Lendlease / Link REIT) store directories,<br>
+  cross-referenced with Google ratings and contact numbers where publicly listed. Ratings, hours and numbers may change — always double check before a special trip.<br>
+  Made with 🥟 in the spirit of the Dumpling Warrior. 功夫熊猫 fan-made theme — not affiliated with DreamWorks.
+</footer>
+
+</div>
+
+<script>
+const MALLS = {
+  JEM: {name:"JEM", addr:"50 Jurong Gateway Road, Singapore 608549"},
+  WG:  {name:"Westgate", addr:"3 Gateway Drive, Singapore 608532"},
+  JP:  {name:"Jurong Point", addr:"1 Jurong West Central 2, Singapore 648886"}
+};
+
+// [name, unit, mall, cuisine, price, rating, phone, placeId]
+const RAW = [
+["4Fingers Crispy Chicken","#01-15A","JEM","Fast Food","$",4.1,"+6564812357","ChIJVVW64A4Q2jERfkscDe0b8s4"],
+["Aburi-EN","#01-04","JEM","Japanese","$$",4.6,"+6562620238","ChIJAWJyCnER2jERw9VEcqAI-mQ"],
+["Ah Chiang's Traditional Porridge","#B1-40","JEM","Local & SEA","$",2.9,"","ChIJ3XbvIBcR2jERtp9ova7m8_o"],
+["AtTea","#B1-15","JEM","Beverages & Bar","$",4.1,"","ChIJ8_KZCxgR2jER80osSpJpLFc"],
+["Auntie Anne's","#B1-32","JEM","Bakery & Desserts","$",4.7,"+6591415759","ChIJg6VvCqsR2jERQwlyrhWFWg4"],
+["Awfully Chocolate","#01-15","JEM","Bakery & Desserts","$$",3.5,"+6567341530","ChIJAfQGHg8Q2jER4DF2BoJI2uk"],
+["Baker's Brew","#B1-K26","JEM","Bakery & Desserts","$",4.4,"+6560150120","ChIJN6cpDDIR2jERvdO65QaHLWM"],
+["Bee Cheng Hiang","#B1-K01","JEM","Bakery & Desserts","$",4.0,"+6563393977","ChIJ6QvEHg8Q2jERwts7Ez5ufDo"],
+["Bengawan Solo","#B1-49","JEM","Bakery & Desserts","$$",3.4,"+6562623103","ChIJ52sT4A4Q2jERt3L0WoEfMWk"],
+["Boost Juice Bar","#B1-K09","JEM","Beverages & Bar","$",3.1,"","ChIJZ2nfhtYR2jERVMP0r_wL_ig"],
+["Burger King","#B1-02","JEM","Fast Food","$",3.7,"","ChIJJYuKHw8Q2jERg35ine1YyNY"],
+["Canton Paradise","#B1-11","JEM","Chinese","$$",4.3,"+6563391432","ChIJa_wYfW0R2jER7j6jWWVOLA4"],
+["CHICHA San Chen","#01-17","JEM","Beverages & Bar","$",4.6,"","ChIJuRZK5lAR2jER10ivppAZhYI"],
+["Crave Nasi Lemak","#B1-K03","JEM","Local & SEA","$",4.5,"","ChIJ7Z9SY8UR2jERqEGJQrmNFwU"],
+["D'Penyetz","#05-02","JEM","Local & SEA","$$",4.4,"+6584524060","ChIJ0cgETFYR2jERNvCijS0XtZs"],
+["Delifrance","#B1-K15/16","JEM","Western & Italian","$$",4.1,"+6567799276","ChIJXWPKBA8Q2jERHlfVJwQK1i8"],
+["Dian Xiao Er","#03-08","JEM","Chinese","$$",4.7,"+6567340813","ChIJ-VzzHg8Q2jERNeMX7_AXLhA"],
+["Din Tai Fung","#02-07","JEM","Chinese","$$",4.3,"+6566941161","ChIJhbwS4A4Q2jERJO_vI09C0bg"],
+["EAT","#B1-K12","JEM","Local & SEA","$",0,"",""],
+["Famous Amos","#B1-51","JEM","Bakery & Desserts","$",4.2,"+6566945045","ChIJU4VlB1kR2jERqCgxak2gPAs"],
+["Flash Coffee","#01-64","JEM","Beverages & Bar","$",3.7,"","ChIJAUmuApMR2jER1JVrG7jeGbs"],
+["Four Leaves","#B1-K02","JEM","Bakery & Desserts","$",2.5,"+6567340891","ChIJp3N8HQ8Q2jERtu_NhAWGo8g"],
+["Fruit Paradise 和 Cafe","#02-19","JEM","Beverages & Bar","$",0,"",""],
+["Go-Ang Pratunam Chicken Rice","#B1-08","JEM","Local & SEA","$$",4.8,"+6560506629","ChIJsxniwMsR2jERVtkg-FQZJrU"],
+["Han's Union","#B1-03","JEM","Local & SEA","$$",3.5,"+6567086757","ChIJ5_rK4Q4Q2jERrjDY1BRtvTM"],
+["Hand In Hand Peking Duck","#03-23","JEM","Chinese","$$",4.1,"+6596960839","ChIJOcGMiFcR2jERvwIAM-b2n7E"],
+["Huggs Collective","#01-47","JEM","Bakery & Desserts","$",0,"",""],
+["Ichiban Boshi","#B1-01","JEM","Japanese","$$",4.1,"+6565966186","ChIJn8GaAw8Q2jER9hdThzT0Mf4"],
+["iJooz Orange Juice","#01-K03A","JEM","Beverages & Bar","$",0,"",""],
+["IKEA Restaurant & Bistro","Lvl 2-4","JEM","Western & Italian","$",0,"",""],
+["iSTEAKS","#01-08/09","JEM","Western & Italian","$$",0,"",""],
+["Jack's Place","#04-15","JEM","Western & Italian","$$",4.0,"+6567348812","ChIJReunHQ8Q2jERpOkqPd4g7GM"],
+["Kanada-Ya","#03-09","JEM","Japanese","$$",4.1,"+6569290505","ChIJrdbOG5MR2jERmUy8Wj0sbD0"],
+["Kenny Rogers Roasters","#B1-37/38","JEM","Western & Italian","$$",4.2,"+6566945073","ChIJwXX8vpAR2jERalKXKOljxV0"],
+["Kogane Yama","#01-16","JEM","Japanese","$$",0,"",""],
+["Kopitiam Food Hall","#05-01","JEM","Local & SEA","$",3.6,"","ChIJb9T5PA8Q2jERg9gtGzcYV6Y"],
+["Lee Wee & Brothers","#B1-K08","JEM","Local & SEA","$",0,"",""],
+["LeNu","#B1-11","JEM","Western & Italian","$$",0,"",""],
+["LiHO Tea","#B1-30","JEM","Beverages & Bar","$",4.0,"+6560275818","ChIJN3Hp4A4Q2jERRH2PHZlqOtg"],
+["Maki-San","#B1-06","JEM","Japanese","$",3.7,"+6597127277","ChIJS3Nx_Q4Q2jERpGY9EDBeEgI"],
+["Marché Mövenpick","#01-03","JEM","Western & Italian","$$",4.4,"+6566942501","ChIJ8WmFgA8Q2jERKtfjAeLOhZc"],
+["Matchaya","#01-33","JEM","Bakery & Desserts","$",0,"",""],
+["Maxx Coffee","#01-34/35","JEM","Beverages & Bar","$",0,"",""],
+["McDonald's","#01-63 & 02-55","JEM","Fast Food","$",4.0,"+6567773777","ChIJWdkT4w4Q2jERjSMn1VfPxCQ"],
+["Monster Planet","#01-07","JEM","Bakery & Desserts","$",0,"",""],
+["MOS Burger","#05-03","JEM","Fast Food","$",3.7,"","ChIJQRxX4g4Q2jERBmok928xUnU"],
+["Mr Bean","#B1-K04","JEM","Beverages & Bar","$",0,"",""],
+["MUSUBI Japanese Tapas","#04-13/14","JEM","Japanese","$$",0,"",""],
+["Nipong Naepong","#01-16","JEM","Korean","$$",0,"",""],
+["Old Chang Kee","#B1-K05","JEM","Local & SEA","$",3.1,"+6567342945","ChIJ-UaagA8Q2jEREI3EFfk0G4U"],
+["Paris Baguette","#02-20","JEM","Bakery & Desserts","$$",0,"",""],
+["PastaMania","#04-26","JEM","Western & Italian","$$",4.4,"+6567342329","ChIJ-bVU4g4Q2jERiwkT6NrfzdY"],
+["Penang Culture","#04-27","JEM","Local & SEA","$$",4.5,"+6567348006","ChIJN3Hp4A4Q2jERdHk7w5LWQm4"],
+["Pepper Lunch","#04-10","JEM","Japanese","$$",4.5,"","ChIJofwX3g4Q2jEREbdGk4-P38g"],
+["Pezzo","#B1-K07","JEM","Western & Italian","$",0,"",""],
+["Pizzakaya","#01-11","JEM","Western & Italian","$$",4.3,"","ChIJN5nkSKgR2jERRfaVW8EAcIY"],
+["POCHA! Korean Street Dining","#03-05/06","JEM","Korean","$$",0,"",""],
+["Polar Puffs & Cakes","#B1-31","JEM","Bakery & Desserts","$",0,"",""],
+["Re.juve","#B1-K18","JEM","Beverages & Bar","$",0,"",""],
+["Rumah Sayang","#B1-41/42","JEM","Local & SEA","$",0,"",""],
+["Scoop Wholefoods Australia","#01-12/13","JEM","Bakery & Desserts","$$",0,"",""],
+["Seorae Korean Charcoal BBQ","#B1-10","JEM","Korean","$$",0,"",""],
+["Shaburi & Kintan Buffet","#03-11/12","JEM","Japanese","$$$",0,"",""],
+["SIMPLEburger Inc","#01-08/09","JEM","Fast Food","$",0,"",""],
+["smöoy","#03-07","JEM","Bakery & Desserts","$",0,"",""],
+["So Phô","#03-22","JEM","Local & SEA","$$",0,"",""],
+["Soi Thai Soi Nice","#03-21","JEM","Local & SEA","$$",0,"",""],
+["Song Fa Bak Kut Teh","#B1-09","JEM","Local & SEA","$$",4.5,"","ChIJr3uF4Q4Q2jERgWKW2STF_q4"],
+["Starbucks","#01-02","JEM","Beverages & Bar","$$",4.1,"+6569101225","ChIJ1eYY4Q4Q2jER1bJTb_YblMU"],
+["Stuff'd","#B1-K06","JEM","Fast Food","$",0,"",""],
+["Sushi Tei","#03-18","JEM","Japanese","$$",4.1,"","ChIJ-YhF5w4Q2jERMImqhYDH3PU"],
+["Tai Cheong Bakery","#B1-35","JEM","Bakery & Desserts","$",4.6,"+6589401954","ChIJR53EMKIR2jERUzA58oegyi0"],
+["TAI ER 太二酸菜鱼","#B1-04","JEM","Chinese","$$",4.6,"+6565920570","ChIJnb4BRDcR2jERJe89Ikjx9GE"],
+["The Bread Club","#B1-36","JEM","Bakery & Desserts","$",0,"",""],
+["The Coffee Bean & Tea Leaf","#01-06","JEM","Beverages & Bar","$$",3.8,"","ChIJ-UaagA8Q2jERHlXVjJ1vkd8"],
+["The Seafood Market Place by Song Fish","#B1-43/44","JEM","Local & SEA","$$",0,"",""],
+["The Soup Spoon","#B1-K11","JEM","Western & Italian","$",3.9,"","ChIJ-YhF5w4Q2jERkwIAiljobQc"],
+["The Whisky Distillery","#B1-27","JEM","Beverages & Bar","$$",0,"",""],
+["Tipsy Bunny","#01-05","JEM","Beverages & Bar","$$",0,"",""],
+["Toast Box","#01-50/50A","JEM","Local & SEA","$",2.6,"+6566941422","ChIJsZr6KBMR2jERrzPnZKkcMCk"],
+["Tori Q","#B1-05","JEM","Japanese","$",0,"",""],
+["Tsui Wah","#01-38","JEM","Chinese","$$",4.4,"+6569789271","ChIJheq5ZHcR2jERES-QpH8w2LA"],
+["Twelve Cupcakes","#B1-28","JEM","Bakery & Desserts","$",0,"",""],
+["Twyst","#B1-K14","JEM","Fast Food","$",0,"",""],
+["VOM FASS","#01-10","JEM","Beverages & Bar","$$",0,"",""],
+["Wanpo Tea Shop","#03-10","JEM","Beverages & Bar","$",0,"",""],
+["Windowsill Pies","#B1-K25","JEM","Bakery & Desserts","$",0,"",""],
+["Wine Connection","#B1-23","JEM","Beverages & Bar","$$",0,"",""],
+["WOK HEY","#B1-K10","JEM","Chinese","$",0,"",""],
+["XW Western Grill","-","JEM","Western & Italian","$",0,"",""],
+["Ya Kun Kaya Toast","#B1-39","JEM","Local & SEA","$",3.4,"","ChIJjWzc3w4Q2jERcCHkdGMg-qk"],
+["Yakiniku-GO","#B1-01","JEM","Japanese","$$",0,"",""],
+["Yu Kee Specialities","#B1-K13","JEM","Local & SEA","$",0,"",""],
+
+["328 Katong Laksa","#B2-06","WG","Local & SEA","$",2.9,"+6597328163","ChIJV-nbqA8Q2jERe1ClUEE4PPY"],
+["85 Redhill Teochew Fishball Noodles","#B2-K13/K14","WG","Local & SEA","$",0,"",""],
+["Akimitsu","#03-09","WG","Japanese","$$",0,"",""],
+["Aloha Poké","#01-09","WG","Western & Italian","$$",0,"",""],
+["An Acai Affair","#B1-30","WG","Bakery & Desserts","$",0,"",""],
+["Anjappar","#04-08","WG","Indian","$$",4.1,"+6565665545","ChIJO5v3sQ8Q2jERd51Ho9mhss0"],
+["Aroma Truffle","#02-K1","WG","Bakery & Desserts","$",0,"",""],
+["Bao Makers","#02-49","WG","Chinese","$",0,"",""],
+["Beauty In The Pot","#03-10","WG","Chinese","$$",4.4,"+6568058188","ChIJD_9x80YR2jER0CmSHon1Whg"],
+["Bebek Goreng Pak Ndut","#B1-11","WG","Local & SEA","$",0,"",""],
+["BreadTalk Café","#02-03","WG","Bakery & Desserts","$",0,"",""],
+["Brotzeit","#01-04","WG","Western & Italian","$$",4.2,"+6564659874","ChIJHQALBw8Q2jERTRbxK3smjw0"],
+["Canton Paradise","#02-14","WG","Chinese","$$",0,"",""],
+["Cat & the Fiddle","#01-18","WG","Bakery & Desserts","$$",0,"",""],
+["Chateraise","#B1-24","WG","Bakery & Desserts","$",0,"",""],
+["Coffeesmith","#02-24","WG","Beverages & Bar","$$",3.5,"","ChIJyY04XqcR2jERuCfDW1E_y48"],
+["COLLIN'S","#01-05","WG","Western & Italian","$$",0,"",""],
+["Crystal Jade Hong Kong Kitchen","#04-42","WG","Chinese","$$",3.8,"+6583668478","ChIJI-CHBw8Q2jER47XHQ4n1qQk"],
+["Curry Times","#02-08","WG","Indian","$$",0,"",""],
+["Eccellente by HAO mart","#B2-01","WG","Local & SEA","$",0,"",""],
+["Eng's Wantan Noodle","#B2-K2","WG","Local & SEA","$",0,"",""],
+["Fish & Co.","#01-03","WG","Western & Italian","$$",3.8,"+6562664235","ChIJc1-8CA8Q2jERZBkn5KJZO2w"],
+["Food Republic","#B1-28/29","WG","Local & SEA","$",3.9,"+6564659645","ChIJA6NrqA8Q2jERI7piJbdDOCo"],
+["Fun Toast","#04-38","WG","Local & SEA","$",0,"",""],
+["GENKI SUSHI","#03-05","WG","Japanese","$$",4.6,"+6569740472","ChIJyV1R3jgR2jERD8oFvYLqVuE"],
+["Gochi-So Shokudo","#01-02","WG","Japanese","$$",0,"",""],
+["Gong Cha","#02-27","WG","Beverages & Bar","$",0,"",""],
+["Gong Yuan Ma La Tang","#04-07","WG","Chinese","$",0,"",""],
+["Green Delights","#B2-K15/16","WG","Bakery & Desserts","$",0,"",""],
+["Ha Jun","#B2-K9/K11","WG","Korean","$",2.6,"","ChIJ-VvP3l4R2jERUyWNniJ0smQ"],
+["Häagen-Dazs","#01-11","WG","Bakery & Desserts","$",0,"",""],
+["HAJJAH MARIAM CAFE","#B2-07/08","WG","Local & SEA","$",0,"",""],
+["Hanok By Masizzim","#01-07","WG","Korean","$$",3.4,"+6569060965","ChIJ5QTIBg8Q2jERPTJNVP0MoOQ"],
+["HEYTEA","#01-25","WG","Beverages & Bar","$",4.6,"+6562610929","ChIJZxUev40R2jERQLLIp886epc"],
+["Honolulu Café","#02-06","WG","Western & Italian","$$",0,"",""],
+["Ippudo","#03-03","WG","Japanese","$$",4.2,"+6564659308","ChIJq2WSBw8Q2jERI8qzwGQ4UPI"],
+["Irvins Salted Egg","#02-K3","WG","Bakery & Desserts","$",4.7,"","ChIJ6caYu1ER2jERG89ohIUBVa4"],
+["Ji De Chi 记得吃","#02-28","WG","Chinese","$",0,"",""],
+["JINJJA Chicken","#02-05","WG","Korean","$$",0,"",""],
+["Johan","#B2-01","WG","Local & SEA","$",0,"",""],
+["KOI Thé","#B1-27","WG","Beverages & Bar","$",3.2,"+6565690271","ChIJU8hbBMYR2jERqpTJuDXk9d4"],
+["Kushiya","#B2-K4/K5","WG","Japanese","$$",0,"",""],
+["Lady M New York","#02-25/26","WG","Bakery & Desserts","$$$",3.6,"+6562523800","ChIJ9X5q6g8Q2jERNhlO2X0W3CM"],
+["Long John Silver's","#B1-10","WG","Fast Food","$",0,"",""],
+["Men Don Tei","#B2-09","WG","Japanese","$$",0,"",""],
+["Menya Musashi","#02-07","WG","Japanese","$$",0,"",""],
+["Miam Miam","#01-21/22","WG","Western & Italian","$$",0,"",""],
+["Milksha","#B1-24A","WG","Beverages & Bar","$",3.6,"","ChIJeW4xOn0R2jERwU_myFkq6bM"],
+["Morozoff","#01-10","WG","Bakery & Desserts","$",0,"",""],
+["Mr. Coconut","#B2-K17","WG","Beverages & Bar","$",0,"",""],
+["Mugiya","#B1-22","WG","Japanese","$$",0,"",""],
+["myEureka","#02-K4","WG","Local & SEA","$",0,"",""],
+["Nunsaram Korean Dessert Cafe","#04-37","WG","Korean","$$",0,"",""],
+["Old Street Bak Kut Teh","#B1-25","WG","Local & SEA","$$",3.8,"+6564388866","ChIJkzyv6w8Q2jERWiQUaPqoaPA"],
+["Osaka Ohsho","#03-09","WG","Japanese","$$",0,"",""],
+["PappaRich","#03-06","WG","Local & SEA","$$",4.1,"+6563582232","ChIJrRNEvg8Q2jERz9U2URpMIlI"],
+["Paradise Dynasty","#02-13","WG","Chinese","$$",4.3,"+6564659271","ChIJx4Watw8Q2jERuRfOeXNU-js"],
+["Pho Street","#B2-K6/K7","WG","Local & SEA","$",0,"",""],
+["Pizza Hut","#04-04/05","WG","Fast Food","$",0,"",""],
+["playmade by 丸作","#01-K1","WG","Beverages & Bar","$",0,"",""],
+["Pratunam","#B2-K12","WG","Local & SEA","$",0,"",""],
+["REDMAN by Phoon Huat","#B1-23","WG","Bakery & Desserts","$",0,"",""],
+["ROYCE","#01-12","WG","Bakery & Desserts","$$",0,"",""],
+["SF FRUITS","#B2-K3","WG","Beverages & Bar","$",0,"",""],
+["Shabu Sai","#B1-12","WG","Japanese","$$",3.8,"+6569085686","ChIJ7bL6qA8Q2jERf_ssehK8n4k"],
+["Sora Boru","#01-08","WG","Japanese","$",0,"",""],
+["SOUPERSTAR","#02-05A","WG","Local & SEA","$",0,"",""],
+["Style by Style Vibes Cafe","#01-42","WG","Beverages & Bar","$$",0,"",""],
+["Suparakki Ramen","#B2-03","WG","Japanese","$$",0,"",""],
+["Sushi Express","#B1-26","WG","Japanese","$$",4.1,"+6564659326","ChIJtVcHAA8Q2jERIRg8I3stCII"],
+["Tai Chong Kok","#B2-05","WG","Bakery & Desserts","$",0,"",""],
+["Tan Yu","#B1-02","WG","Chinese","$$",0,"",""],
+["Tim Ho Wan","#01-13/14","WG","Chinese","$$",4.4,"+6566862000","ChIJhTNgqg8Q2jERhKyZxs5QY_I"],
+["Tonkatsu Bistro by Ma Maison","#04-06","WG","Japanese","$$",0,"",""],
+["Tsukada Nojo","#03-04","WG","Japanese","$$",4.7,"+6564659356","ChIJ7bL6qA8Q2jERI-XSFi0g12E"],
+["Wok Master","#B1-09","WG","Chinese","$",0,"",""],
+["Yolé","#03-02","WG","Bakery & Desserts","$",0,"",""],
+["Yomie's Rice X Yogurt","#01-09A","WG","Local & SEA","$",0,"",""],
+["Yoogane","#03-08","WG","Korean","$$",0,"",""],
+["YUN NANS","#03-07","WG","Chinese","$$",0,"",""],
+["Zaffron Kitchen","#01-20","WG","Indian","$$",0,"",""],
+["Starbucks","#02-04","WG","Beverages & Bar","$$",3.9,"+6569101253","ChIJ2QsRow8Q2jER2inE4qR6U-8"],
+
+["&JOY Japanese Food Street","#B1-49","JP","Japanese","$",0,"",""],
+["4Fingers Crispy Chicken","#03-34","JP","Fast Food","$",0,"",""],
+["A&W","#03-42 to 47","JP","Fast Food","$",4.0,"","ChIJ77gI26AP2jERq1jKUIF7afM"],
+["Andersen's of Denmark","#02-K6","JP","Bakery & Desserts","$",0,"",""],
+["Auntie Anne's","#01-K2","JP","Bakery & Desserts","$",0,"",""],
+["Ayam Penyet Ria","#B1-06","JP","Local & SEA","$",0,"",""],
+["Bee Cheng Hiang","#B1-04","JP","Bakery & Desserts","$",0,"",""],
+["Bengawan Solo","#B1-05","JP","Bakery & Desserts","$$",0,"",""],
+["Bibik Nio","#01-92/93","JP","Local & SEA","$",0,"",""],
+["Boost Juice Bars","#B1-25","JP","Beverages & Bar","$",0,"",""],
+["Breadtalk","#B1-72/73","JP","Bakery & Desserts","$",0,"",""],
+["Brio","#02-24/K5","JP","Western & Italian","$$",0,"",""],
+["Burger King","#B1-54/55","JP","Fast Food","$",0,"",""],
+["Cantine","#B1-42 to 44","JP","Western & Italian","$$",0,"",""],
+["Carl's Jr.","#02-42","JP","Fast Food","$",0,"",""],
+["Central Hongkong Cafe","#03-90 to 95","JP","Chinese","$$",0,"",""],
+["Chateraise","#B1-21","JP","Bakery & Desserts","$",0,"",""],
+["CHICHA San Chen","#03-32/33","JP","Beverages & Bar","$",0,"",""],
+["Chocolate Origin","#02-K3","JP","Bakery & Desserts","$",0,"",""],
+["City Hot Pot","#01-17","JP","Chinese","$$",4.7,"+6565189890","ChIJ1YlEKMMP2jERyk0QM6hJzog"],
+["Crave","#B1-03","JP","Local & SEA","$",0,"",""],
+["CROLO By Swee Heng","#01-28","JP","Bakery & Desserts","$",0,"",""],
+["Crystal Jade La Mian Xiao Long Bao","#03-96 to 104","JP","Chinese","$$",3.6,"+6583829008","ChIJy64vxOwP2jERf0QO605g3KQ"],
+["DaXi 大喜","#01-48/49","JP","Chinese","$",0,"",""],
+["Dian Xiao Er","#B1-57 to 59","JP","Chinese","$$",0,"",""],
+["Din Tai Fung","#B1-68/69","JP","Chinese","$$",4.0,"+6568611811","ChIJy64vxOwP2jERYqiaVhZGhbE"],
+["Dunkin' Donuts","#01-K6","JP","Bakery & Desserts","$",0,"",""],
+["EAT.","#01-76 to 78","JP","Local & SEA","$",0,"",""],
+["eCreative Cake","#B1-02","JP","Bakery & Desserts","$",0,"",""],
+["Famous Amos","#B1-01","JP","Bakery & Desserts","$",0,"",""],
+["Fish & Co.","#02-20E","JP","Western & Italian","$$",0,"",""],
+["Flash Coffee","#01-K3","JP","Beverages & Bar","$",0,"",""],
+["Four Leaves","#01-42","JP","Bakery & Desserts","$",0,"",""],
+["Fragrance Bak Kwa","#01-35","JP","Bakery & Desserts","$",0,"",""],
+["Fun Toast","#02-31","JP","Local & SEA","$",0,"",""],
+["Garrett Popcorn","#01-K6/K7","JP","Bakery & Desserts","$",4.3,"+6562644978","ChIJHcaYLpMP2jERHYG_H1RH2tE"],
+["Genki Sushi","#01-35","JP","Japanese","$$",4.7,"","ChIJkf6pI0UP2jER3_eYbw_QI3k"],
+["GoGo Franks","#03-89B","JP","Western & Italian","$",0,"",""],
+["Gokoku Japanese Bakery","#B1-79 to 82","JP","Bakery & Desserts","$",0,"",""],
+["Greendot","#01-43 to 45","JP","Beverages & Bar","$",0,"",""],
+["Hai Di Lao","#01-46/47","JP","Chinese","$$$",4.7,"+6565921666","ChIJhaMy01gP2jERYGpH4u6MtJg"],
+["Hokkaido Baked Cheese Tarts","#B1-K2","JP","Bakery & Desserts","$",0,"",""],
+["HoneyWorld","#02-43","JP","Bakery & Desserts","$",0,"",""],
+["Hong Kong Egglet","#03-10","JP","Bakery & Desserts","$",0,"",""],
+["Hot Tomato","#03-06/06A & 03-20/20A","JP","Western & Italian","$",0,"",""],
+["Hot-Star Large Fried Chicken","#03-89F","JP","Fast Food","$",0,"",""],
+["Ichiban Boshi","#B1-75/76","JP","Japanese","$$",4.1,"+6563971242","ChIJT9hazuwP2jERfdKhCxJN3xw"],
+["Ichikokudo Ramen","#B1-56","JP","Japanese","$$",0,"",""],
+["Jollibee","#01-32","JP","Fast Food","$",4.7,"","ChIJKY6NkmUP2jERcazQIXaBMM4"],
+["Juice Farm","#01-29","JP","Beverages & Bar","$",0,"",""],
+["Kakak Nio","#01-40","JP","Local & SEA","$",0,"",""],
+["KFC","#01-30","JP","Fast Food","$",4.3,"","ChIJmRnrx-wP2jERtLem-l0M7Rw"],
+["King of Prawn Noodles","#03-08","JP","Local & SEA","$",0,"",""],
+["KOI","#02-41C","JP","Beverages & Bar","$",0,"",""],
+["Kopi & Tarts","#01-66 & 01-75","JP","Local & SEA","$",0,"",""],
+["Kopitiam","#03-42","JP","Local & SEA","$",0,"",""],
+["Krispy Kreme","#01-31","JP","Bakery & Desserts","$",3.8,"+6563970863","ChIJHcaYLpMP2jER7nvKh2bk-c0"],
+["Kueh & Mee","#02-22A & 02-K7/K8","JP","Local & SEA","$",0,"",""],
+["Kuriya Japanese Market","#B1-75 to 78","JP","Japanese","$$",0,"",""],
+["Lao Huo Tang","#B1-45","JP","Chinese","$$",0,"",""],
+["Legendary Cart Noodles","#03-89","JP","Chinese","$",0,"",""],
+["Legendary Hong Kong","#03-79/80","JP","Chinese","$$",4.4,"+6592973511","ChIJHcaYLpMP2jERjhDMRZ9A7-k"],
+["LiHO","#03-89E","JP","Beverages & Bar","$",0,"",""],
+["Long John Silver's","#03-09 to 11","JP","Fast Food","$",0,"",""],
+["Maki-San","#03-54/55","JP","Japanese","$",0,"",""],
+["Malaysia Boleh","#03-26 to 28","JP","Local & SEA","$",0,"",""],
+["McDonald's and McCafe","#01-31","JP","Fast Food","$",0,"",""],
+["Meow by Aicook","#03-89D","JP","Beverages & Bar","$",0,"",""],
+["Monster Curry","#03-57","JP","Japanese","$$",4.6,"+6563166319","ChIJxblKLZMP2jERqInptdtj-pk"],
+["MOS Burger","#01-30A","JP","Fast Food","$",0,"",""],
+["Mother-In-Law Egg Tart 蛋塔人生","#03-41","JP","Bakery & Desserts","$",0,"",""],
+["Mr Bean","#03-11","JP","Beverages & Bar","$",0,"",""],
+["Mr Coconut","#01-K1","JP","Beverages & Bar","$",0,"",""],
+["Muyoo+","#01-K8/K9","JP","Bakery & Desserts","$",0,"",""],
+["myEureka","#03-61A","JP","Local & SEA","$",0,"",""],
+["Nam Nam","#03-56","JP","Local & SEA","$",0,"",""],
+["Nando's","#02-32/33","JP","Western & Italian","$$",4.1,"+6562541542","ChIJX_ldpIEP2jERKPvgJBKI1LM"],
+["Nine Fresh","#B1-K3","JP","Bakery & Desserts","$",0,"",""],
+["Old Chang Kee","#01-37 to 39","JP","Local & SEA","$",3.7,"+6567925620","ChIJhS8iD14P2jERzHQ3hmf2WNo"],
+["OLDTOWN White Coffee Basic","#02-38","JP","Beverages & Bar","$$",0,"",""],
+["Pepper Lunch","#B1-62/63","JP","Japanese","$$",0,"",""],
+["Pezzo","#01-30","JP","Western & Italian","$",0,"",""],
+["Playmade","#B1-36A","JP","Beverages & Bar","$",0,"",""],
+["Polar Puffs & Cakes","#B1-11","JP","Bakery & Desserts","$",0,"",""],
+["Popeyes","#03-48 to 51 & 03-K5","JP","Fast Food","$$",4.3,"+6563701151","ChIJTbgq1JIP2jERIpHWphPiWmQ"],
+["Prata Wala","#01-71 to 74","JP","Indian","$",4.1,"+6567952530","ChIJy64vxOwP2jERepZOMMMSCuQ"],
+["Prima Deli","#B1-23","JP","Bakery & Desserts","$",0,"",""],
+["Proofer Boulangerie","#01-59 & 01-79/80","JP","Bakery & Desserts","$",0,"",""],
+["Pu Tien","#02-34","JP","Chinese","$$",4.7,"+6567952338","ChIJy64vxOwP2jERIp3kxn84fJM"],
+["Qi Ji","#02-39","JP","Chinese","$",0,"",""],
+["QQ Rice","#01-32","JP","Local & SEA","$",0,"",""],
+["Ramen KIOU","#B1-53","JP","Japanese","$$",0,"",""],
+["Redman by Phoon Huat","#B1-51 to 53","JP","Bakery & Desserts","$",0,"",""],
+["Sanook Kitchen","#B1-65 to 67","JP","Local & SEA","$$",4.6,"+6568610167","ChIJT67-O9AP2jERZPNFqqoY7LU"],
+["Seoul Garden HotPot","#B1-46","JP","Korean","$$",4.2,"+6566863448","ChIJpyeJj9YP2jER3rmlpxlJtFE"],
+["Share Tea","#03-53","JP","Beverages & Bar","$",0,"",""],
+["Shihlin Taiwan Street Snacks","#01-34","JP","Local & SEA","$",4.6,"","ChIJy64vxOwP2jER6NO1VABiHQg"],
+["snacKING Retro Biscuits","#03-117/118","JP","Bakery & Desserts","$",0,"",""],
+["Starbucks","#03-52","JP","Beverages & Bar","$$",4.1,"+6569101085","ChIJmRnrx-wP2jERJn7vciQERpo"],
+["Stuff'd","#01-43/44","JP","Fast Food","$",0,"",""],
+["Subway","#01-33A","JP","Fast Food","$",3.7,"+6567913623","ChIJ1x8A6OwP2jERQwi4L8V8AnQ"],
+["Superfood Kitchen","#03-25D/E","JP","Local & SEA","$$",0,"",""],
+["Sushi Express","#03-40/41","JP","Japanese","$$",0,"",""],
+["Sushi-GO","#B1-47/48","JP","Japanese","$",0,"",""],
+["Swee Heng Classic 1989","#03-31","JP","Bakery & Desserts","$",0,"",""],
+["Sweet Talk","#01-33","JP","Bakery & Desserts","$",0,"",""],
+["Swensen's","#B1-64","JP","Western & Italian","$$",4.5,"+6567952187","ChIJy64vxOwP2jERHW_bbUn5Tqc"],
+["Tang Tang Malatang","#02-40 to 40B","JP","Chinese","$$",3.9,"+6586700959","ChIJRXXgVLUP2jERkK0HDODhLww"],
+["The Cocoa Trees","#B1-74","JP","Bakery & Desserts","$",0,"",""],
+["The Coffee Bean & Tea Leaf","#01-16E","JP","Beverages & Bar","$$",0,"",""],
+["The Icing Room","#B1-105","JP","Bakery & Desserts","$",0,"",""],
+["The Soup Spoon +","#01-K4/K5","JP","Western & Italian","$",0,"",""],
+["The Soy Inc.","#03-89G","JP","Beverages & Bar","$",0,"",""],
+["The Whale Tea","#01-45/46","JP","Beverages & Bar","$",0,"",""],
+["Toast Box","#B1-70/71","JP","Local & SEA","$",3.4,"+6568614464","ChIJy64vxOwP2jERY4d4J-teXxw"],
+["Tong Heng","#B1-10","JP","Bakery & Desserts","$",0,"",""],
+["Tongue Tip Lanzhou Beef Noodles","#03-105 & 03-112","JP","Chinese","$",0,"",""],
+["Tsukimi Hamburg","#B1-52","JP","Japanese","$$",0,"",""],
+["Tuk Tuk Cha","#02-K9/K10","JP","Beverages & Bar","$",0,"",""],
+["Twelve Cupcakes","#03-23","JP","Bakery & Desserts","$",0,"",""],
+["Two Wheels Good","#01-94 to 97","JP","Bakery & Desserts","$$",0,"",""],
+["Umeya","#03-114","JP","Japanese","$",0,"",""],
+["Wadori","#B1-49","JP","Japanese","$",0,"",""],
+["Wanted T Plus","#03-40","JP","Beverages & Bar","$",0,"",""],
+["WAttention Plaza / Gyomu Japan Mart","#B1-78A & 83-85","JP","Japanese","$",0,"",""],
+["Wee Nam Kee Chicken Rice","#B1-60/61","JP","Local & SEA","$$",0,"",""],
+["Westlake","#03-89C","JP","Chinese","$",0,"",""],
+["Wingstop","#01-47 & 01-89 to 91","JP","Fast Food","$$",4.1,"+6560293306","ChIJtwGpCSMP2jERBLacQyKrBfE"],
+["Ya Kun Kaya Toast","#02-K1/K2","JP","Local & SEA","$",0,"",""],
+["Yaki Yaki Bo","#B1-51","JP","Japanese","$$",0,"",""],
+["Yakiniku-Go","#B1-55","JP","Japanese","$$",0,"",""],
+["Yole","#03-29/30","JP","Bakery & Desserts","$",0,"",""]
+];
+
+const DATA = RAW.map((r,i)=>({
+  id:i, name:r[0], unit:r[1], mall:r[2], cuisine:r[3], price:r[4],
+  rating:r[5]>0?r[5]:null, phone:r[6]||null, placeId:r[7]||null
+}));
+
+function isMobile(phone){ return phone && /^\+65[89]/.test(phone); }
+function mapsUrl(item){
+  const q = encodeURIComponent(item.name + " " + MALLS[item.mall].name + " Singapore");
+  if(item.placeId){ return `https://www.google.com/maps/search/?api=1&query=${q}&query_place_id=${item.placeId}`; }
+  return `https://www.google.com/maps/search/?api=1&query=${q}`;
+}
+function waUrl(item){
+  const num = item.phone.replace(/[^0-9]/g,'');
+  return `https://wa.me/${num}?text=${encodeURIComponent('Hi! I found '+item.name+' on Kung Fu Chow, is a table available?')}`;
+}
+
+let state = { mall:"All", cuisine:"All", price:"All", search:"" };
+const CUISINES = ["All","Chinese","Japanese","Korean","Local & SEA","Indian","Western & Italian","Bakery & Desserts","Beverages & Bar","Fast Food"];
+const PRICES = ["All","$","$$","$$$"];
+const MALLKEYS = ["All","JEM","WG","JP"];
+
+function buildPills(){
+  const mp = document.getElementById('mallPills');
+  mp.innerHTML = MALLKEYS.map(k=>`<div class="pill ${state.mall===k?'active':''}" onclick="setFilter('mall','${k}')">${k==='All'?'All Malls':MALLS[k].name}</div>`).join('');
+  const cp = document.getElementById('cuisinePills');
+  cp.innerHTML = CUISINES.map(c=>`<div class="pill ${state.cuisine===c?'active':''}" onclick="setFilter('cuisine','${c}')">${c}</div>`).join('');
+  const pp = document.getElementById('pricePills');
+  pp.innerHTML = PRICES.map(p=>`<div class="pill ${state.price===p?'active':''}" onclick="setFilter('price','${p}')">${p}</div>`).join('');
+}
+function setFilter(key,val){ state[key]=val; buildPills(); render(); }
+function clearFilters(){ state={mall:"All",cuisine:"All",price:"All",search:""}; document.getElementById('search').value=''; buildPills(); render(); }
+
+function getFiltered(){
+  const s = state.search.trim().toLowerCase();
+  return DATA.filter(d=>{
+    if(state.mall!=="All" && d.mall!==state.mall) return false;
+    if(state.cuisine!=="All" && d.cuisine!==state.cuisine) return false;
+    if(state.price!=="All" && d.price!==state.price) return false;
+    if(s && !(d.name.toLowerCase().includes(s) || d.cuisine.toLowerCase().includes(s) || MALLS[d.mall].name.toLowerCase().includes(s))) return false;
+    return true;
+  });
+}
+
+function stars(r){
+  if(!r) return '<span class="none">Not yet rated</span>';
+  const full = Math.round(r);
+  return `<span class="stars">${'★'.repeat(full)}${'☆'.repeat(5-full)}</span> ${r.toFixed(1)}/5`;
+}
+
+function render(){
+  const list = getFiltered();
+  document.getElementById('countText').textContent = `${list.length} legendary stall${list.length===1?'':'s'} found`;
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('emptyMsg');
+  if(list.length===0){ grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML = list.map(d=>{
+    const callBtn = d.phone ? `<a class="btn btn-call" href="tel:${d.phone}">📞 Call</a>` : `<span class="btn btn-disabled">📞 Call</span>`;
+    const waBtn = isMobile(d.phone) ? `<a class="btn btn-wa" href="${waUrl(d)}" target="_blank">💬 WhatsApp</a>` : '';
+    return `<div class="card">
+      <span class="mall-tag mall-${d.mall}">${MALLS[d.mall].name}</span>
+      <h3>${d.name}</h3>
+      <div class="unit">${d.unit}</div>
+      <div class="tags"><span class="tag">${d.cuisine}</span><span class="tag">${d.price}</span></div>
+      <div class="rating">${stars(d.rating)}</div>
+      <div class="btn-row">
+        ${callBtn}
+        ${waBtn}
+        <a class="btn btn-map" href="${mapsUrl(d)}" target="_blank">📍 Map</a>
+      </div>
+    </div>`;
+  }).join('');
+  if(!spinning) refreshWheel();
+}
+
+document.getElementById('search').addEventListener('input', e=>{ state.search = e.target.value; render(); });
+
+// ---------- Wheel of Fortune ----------
+let wheelItems = [];
+let wheelRotation = 0;
+let spinning = false;
+
+function pickWheelItems(){
+  const pool = getFiltered();
+  const source = pool.length ? pool : DATA;
+  const shuffled = [...source].sort(()=>Math.random()-0.5);
+  wheelItems = shuffled.slice(0, Math.min(12, shuffled.length));
+}
+function refreshWheel(){
+  pickWheelItems();
+  wheelRotation = 0;
+  document.getElementById('wheelCanvas').style.transition = 'none';
+  document.getElementById('wheelCanvas').style.transform = 'rotate(0deg)';
+  document.getElementById('winnerCard').classList.remove('show');
+  document.getElementById('spinBtn').disabled = false;
+  const allCount = getFiltered().length || DATA.length;
+  document.getElementById('wheelSub').textContent = wheelItems.length < allCount ? `Showing a random 12 of your ${allCount} filtered stalls` : "Spin to let fate pick your next meal!";
+  drawWheel();
+  renderLegend();
+}
+function rerollWheel(){ if(spinning) return; refreshWheel(); }
+
+const CUISINE_COLORS = {
+  "Chinese":"#c62828",
+  "Japanese":"#1f5ba0",
+  "Korean":"#8a4baf",
+  "Local & SEA":"#1f7a4d",
+  "Indian":"#b8860b",
+  "Western & Italian":"#2b6f76",
+  "Bakery & Desserts":"#c2547a",
+  "Beverages & Bar":"#8a5a2b",
+  "Fast Food":"#e0651f"
+};
+function colorFor(cuisine){ return CUISINE_COLORS[cuisine] || "#999"; }
+
+function renderLegend(){
+  const present = [...new Set(wheelItems.map(w=>w.cuisine))];
+  document.getElementById('wheelLegend').innerHTML = present.map(c=>
+    `<span class="legend-chip"><span class="legend-dot" style="background:${colorFor(c)}"></span>${c}</span>`
+  ).join('');
+}
+
+function drawWheel(){
+  const canvas = document.getElementById('wheelCanvas');
+  const ctx = canvas.getContext('2d');
+  const n = wheelItems.length;
+  const cx=160, cy=160, r=150;
+  ctx.clearRect(0,0,320,320);
+  if(n===0){
+    ctx.fillStyle="#fff1e0"; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="#c9601b"; ctx.font="bold 14px Nunito"; ctx.textAlign="center";
+    ctx.fillText("No stalls to spin!", cx, cy);
+    return;
+  }
+  const arc = (Math.PI*2)/n;
+  for(let i=0;i<n;i++){
+    const start = i*arc, end = start+arc;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,start,end);
+    ctx.closePath();
+    ctx.fillStyle = colorFor(wheelItems[i].cuisine);
+    ctx.fill();
+    ctx.strokeStyle="#fffaf3"; ctx.lineWidth=2; ctx.stroke();
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(start+arc/2);
+    ctx.textAlign="right";
+    ctx.fillStyle="#fffaf3";
+    ctx.font="bold 11px Nunito";
+    let label = wheelItems[i].name;
+    if(label.length>18) label = label.slice(0,16)+'…';
+    ctx.fillText(label, r-10, 4);
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(cx,cy,18,0,Math.PI*2); ctx.fillStyle="#2b1c12"; ctx.fill();
+}
+
+function spinWheel(){
+  if(spinning || wheelItems.length===0) return;
+  spinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('winnerCard').classList.remove('show');
+  const n = wheelItems.length;
+  const winnerIndex = Math.floor(Math.random()*n);
+  const arcDeg = 360/n;
+  const targetCenter = winnerIndex*arcDeg + arcDeg/2;
+  const spins = 6;
+  const pointerAngle = 270;
+  const desired = ((pointerAngle - targetCenter) % 360 + 360) % 360;
+  const currentMod = ((wheelRotation % 360) + 360) % 360;
+  const delta = ((desired - currentMod) % 360 + 360) % 360;
+  const finalRotation = wheelRotation + spins*360 + delta;
+  const canvas = document.getElementById('wheelCanvas');
+  canvas.style.transition = 'transform 4.2s cubic-bezier(0.17,0.67,0.16,0.99)';
+  canvas.style.transform = `rotate(${finalRotation}deg)`;
+  wheelRotation = finalRotation;
+  setTimeout(()=>{
+    spinning = false;
+    document.getElementById('spinBtn').disabled = false;
+    const winner = wheelItems[winnerIndex];
+    document.getElementById('winnerName').textContent = winner.name;
+    document.getElementById('winnerMeta').textContent = `${MALLS[winner.mall].name} · ${winner.unit} · ${winner.cuisine}`;
+    document.getElementById('winnerMapBtn').href = mapsUrl(winner);
+    document.getElementById('winnerCard').classList.add('show');
+  }, 4300);
+}
+
+buildPills();
+render();
+</script>
+</body>
+</html>
